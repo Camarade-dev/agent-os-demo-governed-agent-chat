@@ -1,0 +1,261 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent OS Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Static prototype</p>
+        <h1>Agent OS Demo</h1>
+        <p class="subtitle">A governed delegation layer around fallible coding agents.</p>
+      </div>
+      <div class="run-controls" aria-label="Run controls">
+        <span class="phase-label">Current phase</span>
+        <strong id="phaseName">Draft mission</strong>
+        <button id="advanceRun" type="button">Advance run</button>
+      </div>
+    </header>
+
+    <section class="metrics" aria-label="Run metrics">
+      <article>
+        <span>Scope status</span>
+        <strong id="metricScope">IN_SCOPE</strong>
+      </article>
+      <article>
+        <span>Authority</span>
+        <strong id="metricAuthority">DECLARED</strong>
+      </article>
+      <article>
+        <span>Bounded autonomy</span>
+        <strong id="metricAutonomy">BOUNDED</strong>
+      </article>
+      <article>
+        <span>Evidence entries</span>
+        <strong id="metricEvidence">0</strong>
+      </article>
+      <article>
+        <span>Audit</span>
+        <strong id="metricAudit">PENDING</strong>
+      </article>
+      <article>
+        <span>Owner decision</span>
+        <strong id="metricDecision">PENDING</strong>
+      </article>
+      <article>
+        <span>Closure</span>
+        <strong id="metricClosure">DRAFT</strong>
+      </article>
+      <article>
+        <span>Git snapshot</span>
+        <strong id="metricGit">PENDING</strong>
+      </article>
+      <article>
+        <span>Risk flags</span>
+        <strong id="metricRisk">unchecked</strong>
+      </article>
+    </section>
+
+    <main class="workspace">
+      <section class="chat-panel" aria-label="Governed agent chat">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Agent interface</p>
+            <h2>Reference game recreation</h2>
+          </div>
+          <span class="compact-badge" id="chatBadge">mission drafting</span>
+        </div>
+
+        <div class="chat-thread" id="chatThread">
+          <article class="message owner" data-step="0">
+            <div class="avatar">O</div>
+            <div class="bubble">
+              <span class="speaker">Owner prompt</span>
+              <p>Recreate a small browser game from a reference: HTML/CSS/JS only, no frameworks, no backend, no external CDN.</p>
+            </div>
+          </article>
+
+          <article class="message agent" data-step="1">
+            <div class="avatar">A</div>
+            <div class="bubble">
+              <span class="speaker">Agent planning response</span>
+              <p>I will keep the work inside the declared scope, list assumptions before coding, and stop if the reference or allowed files become unclear.</p>
+              <ul>
+                <li>Mission: recreate the core game feel as a static browser artifact.</li>
+                <li>Scope: HTML, CSS, and JavaScript only.</li>
+                <li>Authority: reference screenshot and owner constraints.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="message agent" data-step="2">
+            <div class="avatar">A</div>
+            <div class="bubble">
+              <span class="speaker">Agent implementation summary</span>
+              <p>Created a playable static prototype, matched the visible controls, and avoided frameworks, network calls, and backend assumptions.</p>
+            </div>
+          </article>
+
+          <article class="message agent evidence-callout" data-step="2">
+            <div class="avatar">E</div>
+            <div class="bubble">
+              <span class="speaker">Evidence collection</span>
+              <p>Attached implementation notes, generated artifact reference, test transcript, and git snapshot. The agent is not the final judge of success.</p>
+            </div>
+          </article>
+
+          <article class="message audit" data-step="3">
+            <div class="avatar">Q</div>
+            <div class="bubble">
+              <span class="speaker">Audit result</span>
+              <p>PASS_WITH_NOTES: required files exist, static-only rule is preserved, and one visual polish note remains for the next slice.</p>
+            </div>
+          </article>
+
+          <article class="message owner" data-step="4">
+            <div class="avatar">O</div>
+            <div class="bubble">
+              <span class="speaker">Owner decision</span>
+              <p>ACCEPTED. Evidence and audit are sufficient for this prototype slice. Closure may proceed.</p>
+            </div>
+          </article>
+
+          <article class="message closure" data-step="5">
+            <div class="avatar">C</div>
+            <div class="bubble">
+              <span class="speaker">Closure result</span>
+              <p>CLOSED. The run has a mission, bounded scope, evidence, audit outcome, owner decision, and final closure state.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="Agent OS run state">
+        <div class="sidebar-heading">
+          <p class="eyebrow">Agent OS run state</p>
+          <h2>Governance primitives</h2>
+        </div>
+
+        <div class="primitive-grid">
+          <article class="primitive-card" data-card="mission">
+            <div class="card-topline">
+              <h3>Mission</h3>
+              <span class="status-badge" id="badgeMission">DRAFT</span>
+            </div>
+            <p>Recreate a small browser game as a local static artifact.</p>
+          </article>
+
+          <article class="primitive-card" data-card="scope">
+            <div class="card-topline">
+              <h3>Scope</h3>
+              <span class="status-badge" id="badgeScope">IN_SCOPE</span>
+            </div>
+            <p>HTML/CSS/JS only. No frameworks, backend, external CDN, or hidden runtime.</p>
+          </article>
+
+          <article class="primitive-card" data-card="authority">
+            <div class="card-topline">
+              <h3>Authority</h3>
+              <span class="status-badge" id="badgeAuthority">DECLARED</span>
+            </div>
+            <p>Owner prompt and reference constraints are the source of truth.</p>
+          </article>
+
+          <article class="primitive-card" data-card="autonomy">
+            <div class="card-topline">
+              <h3>Autonomy</h3>
+              <span class="status-badge" id="badgeAutonomy">BOUNDED</span>
+            </div>
+            <p>Bounded autonomy: the agent may implement within scope, but cannot self-close the run.</p>
+          </article>
+
+          <article class="primitive-card" data-card="evidence">
+            <div class="card-topline">
+              <h3>Evidence</h3>
+              <span class="status-badge" id="badgeEvidence">WAITING</span>
+            </div>
+            <p id="evidenceCardText">No evidence captured yet.</p>
+          </article>
+
+          <article class="primitive-card" data-card="audit">
+            <div class="card-topline">
+              <h3>Audit</h3>
+              <span class="status-badge" id="badgeAudit">PENDING</span>
+            </div>
+            <p>Independent review checks the run against mission, scope, and evidence.</p>
+          </article>
+
+          <article class="primitive-card" data-card="decision">
+            <div class="card-topline">
+              <h3>Owner Decision</h3>
+              <span class="status-badge" id="badgeDecision">PENDING</span>
+            </div>
+            <p>The owner accepts, rejects, or asks for another slice after audit.</p>
+          </article>
+
+          <article class="primitive-card" data-card="closure">
+            <div class="card-topline">
+              <h3>Closure</h3>
+              <span class="status-badge" id="badgeClosure">DRAFT</span>
+            </div>
+            <p id="closureCardText">Closure is unavailable until evidence, audit, and owner decision exist.</p>
+          </article>
+        </div>
+      </aside>
+    </main>
+
+    <section class="lower-grid">
+      <section class="timeline-panel" aria-label="Evidence timeline">
+        <div class="panel-heading compact">
+          <div>
+            <p class="eyebrow">Evidence timeline</p>
+            <h2>Captured run record</h2>
+          </div>
+        </div>
+        <ol class="timeline" id="evidenceTimeline">
+          <li data-evidence="note">
+            <span class="evidence-type">note</span>
+            <strong>implementation summary</strong>
+            <p>Static game prototype completed within declared constraints.</p>
+          </li>
+          <li data-evidence="file">
+            <span class="evidence-type">file</span>
+            <strong>generated report or artifact reference</strong>
+            <p>Local artifact paths recorded for owner review.</p>
+          </li>
+          <li data-evidence="command-output">
+            <span class="evidence-type">command-output</span>
+            <strong>tests passed transcript</strong>
+            <p>Static checks and browser smoke run captured as transcript.</p>
+          </li>
+          <li data-evidence="git-snapshot">
+            <span class="evidence-type">git-snapshot</span>
+            <strong>branch/head/status captured</strong>
+            <p>Repository position recorded before closure.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="comparison" aria-label="Classic agent compared with Agent OS">
+        <article>
+          <span>Classic agent</span>
+          <p>"Done — it works."</p>
+        </article>
+        <article>
+          <span>Agent OS</span>
+          <p>Mission + scope + evidence + audit + owner decision + closure.</p>
+        </article>
+      </section>
+    </section>
+
+    <p class="sr-only" aria-live="polite" id="liveStatus">Draft mission</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
